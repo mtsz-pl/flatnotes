@@ -25,7 +25,6 @@ import { RouterView, useRoute } from "vue-router";
 import { apiErrorHandler, getConfig } from "./api.js";
 import PrimeToast from "./components/PrimeToast.vue";
 import { useGlobalStore } from "./globalStore.js";
-import { loadTheme } from "./helpers.js";
 import NavBar from "./partials/NavBar.vue";
 import SearchModal from "./partials/SearchModal.vue";
 import LoadingIndicator from "./components/LoadingIndicator.vue";
@@ -79,6 +78,4 @@ const showNavBar = computed(() => {
 function toggleSearchModal() {
   isSearchModalVisible.value = !isSearchModalVisible.value;
 }
-
-loadTheme();
 </script>

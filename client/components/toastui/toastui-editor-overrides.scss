@@ -132,11 +132,6 @@
   background-color: rgb(var(--theme-background-elevated));
 }
 
-.dark .toastui-editor-contents pre,
-.dark .toastui-editor-md-code-block-line-background {
-  background-color: rgb(var(--theme-background-elevated));
-}
-
 .token.operator,
 .token.entity,
 .token.url,
@@ -204,9 +199,11 @@
   background-color: rgb(var(--theme-text));
 }
 
-.dark .toastui-editor-toolbar-icons {
-  // Standard dark theme buttons are dark grey, this position change makes them white
-  background-position-y: -49px;
+@media (prefers-color-scheme: dark) {
+  .toastui-editor-toolbar-icons {
+    // Standard dark theme buttons are dark grey, this position change makes them white
+    background-position-y: -49px;
+  }
 }
 
 .toastui-editor-defaultUI-toolbar button:not(:disabled):hover {
@@ -220,11 +217,6 @@
 
 .toastui-editor-md-code,
 .toastui-editor-contents code {
-  background-color: rgb(var(--theme-background-elevated));
-}
-
-.dark .toastui-editor-md-code,
-.dark .toastui-editor-contents code {
   background-color: rgb(var(--theme-background-elevated));
 }
 

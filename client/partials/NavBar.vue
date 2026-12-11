@@ -25,7 +25,6 @@ import {
   mdilLogout,
   mdilMagnify,
   mdilMenu,
-  mdilMonitor,
   mdilPlusCircle,
 } from "@mdi/light-js";
 import { computed, ref } from "vue";
@@ -36,7 +35,6 @@ import Logo from "../components/Logo.vue";
 import PrimeMenu from "../components/PrimeMenu.vue";
 import { authTypes } from "../constants.js";
 import { useGlobalStore } from "../globalStore.js";
-import { toggleTheme } from "../helpers.js";
 import { clearStoredToken } from "../tokenStorage.js";
 
 const globalStore = useGlobalStore();
@@ -51,11 +49,6 @@ const menuItems = [
     icon: mdilMagnify,
     command: () => emit("toggleSearchModal"),
     keyboardShortcut: "/",
-  },
-  {
-    label: "Toggle Theme",
-    icon: mdilMonitor,
-    command: toggleTheme,
   },
   {
     separator: true,

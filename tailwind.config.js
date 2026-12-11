@@ -4,7 +4,7 @@ import colors from "tailwindcss/colors";
 
 export default {
   content: ["client/**/*.{html,js,vue}", "!client/dist/**"],
-  darkMode: "selector",
+  darkMode: "media",
   theme: {
     fontFamily: {
       sans: ["Poppins", "sans-serif"],
