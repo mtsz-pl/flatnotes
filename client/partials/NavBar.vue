@@ -26,7 +26,6 @@ import {
   mdilMagnify,
   mdilMenu,
   mdilMonitor,
-  mdilNoteMultiple,
   mdilPlusCircle,
 } from "@mdi/light-js";
 import { computed, ref } from "vue";
@@ -35,7 +34,7 @@ import { RouterLink, useRouter } from "vue-router";
 import CustomButton from "../components/CustomButton.vue";
 import Logo from "../components/Logo.vue";
 import PrimeMenu from "../components/PrimeMenu.vue";
-import { authTypes, params, searchSortOptions } from "../constants.js";
+import { authTypes } from "../constants.js";
 import { useGlobalStore } from "../globalStore.js";
 import { toggleTheme } from "../helpers.js";
 import { clearStoredToken } from "../tokenStorage.js";
@@ -52,18 +51,6 @@ const menuItems = [
     icon: mdilMagnify,
     command: () => emit("toggleSearchModal"),
     keyboardShortcut: "/",
-  },
-  {
-    label: "All Notes",
-    icon: mdilNoteMultiple,
-    command: () =>
-      router.push({
-        name: "search",
-        query: {
-          [params.searchTerm]: "*",
-          [params.sortBy]: searchSortOptions.title,
-        },
-      }),
   },
   {
     label: "Toggle Theme",
