@@ -10,7 +10,14 @@ const router = createRouter({
     {
       path: "/",
       name: "home",
-      component: () => import("./views/Home.vue"),
+      component: () => import("./views/SearchResults.vue"),
+      props: (route) => ({
+        searchTerm: route.query[constants.params.searchTerm],
+        sortBy: Number(
+          route.query[constants.params.sortBy] ??
+            constants.searchSortOptions.lastModified,
+        ),
+      }),
     },
     {
       path: "/login",

@@ -1,6 +1,6 @@
 <template>
   <nav class="mb-2 flex justify-between align-top md:mb-12">
-    <RouterLink :to="{ name: 'home' }" v-if="!hideLogo">
+    <RouterLink :to="{ name: 'home' }">
       <Logo responsive></Logo>
     </RouterLink>
     <div class="flex grow items-start justify-end">
@@ -43,10 +43,6 @@ import { clearStoredToken } from "../tokenStorage.js";
 const globalStore = useGlobalStore();
 const menu = ref();
 const router = useRouter();
-
-defineProps({
-  hideLogo: Boolean,
-});
 
 const emit = defineEmits(["toggleSearchModal"]);
 

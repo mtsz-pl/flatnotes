@@ -82,7 +82,7 @@ const sortByName = computed(() => {
 
 function init() {
   loadingIndicator.value.setLoading();
-  getNotes(props.searchTerm)
+  getNotes(props.searchTerm || "*")
     .then((data) => {
       results.value = sortResults(data);
       if (results.value.length > 0) {
