@@ -22,6 +22,7 @@ class SearchResult extends Note {
     this.score = searchResult.score;
     this.titleHighlights = searchResult.titleHighlights;
     this.contentHighlights = searchResult.contentHighlights;
+    this.tags = searchResult.tags;
     this.tagMatches = searchResult.tagMatches;
   }
 

@@ -25,7 +25,7 @@ from ..base import BaseNotes
 from ..models import Note, NoteCreate, NoteUpdate, SearchResult
 
 MARKDOWN_EXT = ".md"
-INDEX_SCHEMA_VERSION = "5"
+INDEX_SCHEMA_VERSION = "6"
 
 StemmingFoldingAnalyzer = StemmingAnalyzer() | CharsetFilter(accent_map)
 
@@ -37,7 +37,7 @@ class IndexSchema(SchemaClass):
         field_boost=2.0, analyzer=StemmingFoldingAnalyzer, sortable=True
     )
     content = TEXT(analyzer=StemmingFoldingAnalyzer)
-    tags = KEYWORD(lowercase=True, field_boost=2.0)
+    tags = KEYWORD(lowercase=True, field_boost=2.0, stored=True)
 
 
 class FileSystemNotes(BaseNotes):
@@ -354,6 +354,7 @@ class FileSystemNotes(BaseNotes):
             if "tags" in matched_fields
             else None
         )
+        tags = sorted(hit.fields().get("tags", "").split())
 
         return SearchResult(
             title=title,
@@ -361,6 +362,7 @@ class FileSystemNotes(BaseNotes):
             score=score,
             title_highlights=title_highlights,
             content_highlights=content_highlights,
+            tags=tags,
             tag_matches=tag_matches,
         )
 

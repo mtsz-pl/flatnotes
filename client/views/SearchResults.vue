@@ -24,7 +24,7 @@
           <!-- Title and Tags -->
           <div>
             <span v-html="result.titleHighlightsOrTitle" class="mr-2"></span>
-            <Tag v-for="tag in result.tagMatches" :tag="tag" class="mr-1" />
+            <Tag v-for="tag in result.tags" :tag="tag" class="mr-1" />
           </div>
           <!-- Last Modified and Content Highlights -->
           <div>

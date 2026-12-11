@@ -42,4 +42,5 @@ class SearchResult(CustomBaseModel):
     score: Optional[float] = Field(None)
     title_highlights: Optional[str] = Field(None)
     content_highlights: Optional[str] = Field(None)
+    tags: List[str] = Field(default_factory=list)
     tag_matches: Optional[List[str]] = Field(None)
