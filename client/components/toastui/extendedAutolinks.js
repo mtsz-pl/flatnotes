@@ -92,7 +92,9 @@ function parseWikiLink(source) {
 }
 
 function parseTagLink(source) {
-  const matched = source.matchAll(/(?:^|\s)(#[a-zA-Z0-9_-]+)(?=\s|$)/g);
+  const matched = source.matchAll(
+    /(?:^|\s)(#[\p{L}\p{M}\p{N}_-]+)(?=\s|$)/gu,
+  );
   if (matched) {
     return Array.from(matched).map((match) => {
       const text = match[1];
