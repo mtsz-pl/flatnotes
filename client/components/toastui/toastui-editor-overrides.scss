@@ -16,7 +16,7 @@
 // Typography
 .ProseMirror,
 .toastui-editor-contents {
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Twemoji", sans-serif;
   font-size: 1rem;
 }
 
@@ -86,7 +86,8 @@
 .toastui-editor-contents pre,
 .toastui-editor-md-code,
 .toastui-editor-md-code-block {
-  font-family: Consolas, "Lucida Console", Monaco, "Andale Mono", monospace;
+  font-family: Consolas, "Lucida Console", Monaco, "Andale Mono", "Twemoji",
+    monospace;
 }
 
 // Colours

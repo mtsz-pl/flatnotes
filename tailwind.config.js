@@ -7,7 +7,7 @@ export default {
   darkMode: "media",
   theme: {
     fontFamily: {
-      sans: ["Poppins", "sans-serif"],
+      sans: ["Poppins", "Twemoji", "sans-serif"],
     },
     screens: {
       sm: "640px",
